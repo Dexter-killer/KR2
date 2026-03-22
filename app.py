@@ -14,9 +14,9 @@ from pydantic import BaseModel, EmailStr, Field, ValidationError, field_validato
 app = FastAPI(title="Контрольная работа №2", version="1.0.0")
 
 
-# ---------------------------
-# Задание 3.1: create_user
-# ---------------------------
+# ==========================================
+# Модуль: Управление пользователями
+# ==========================================
 class UserCreate(BaseModel):
     name: str = Field(min_length=1)
     email: EmailStr
@@ -29,9 +29,9 @@ def create_user(user: UserCreate) -> UserCreate:
     return user
 
 
-# ---------------------------
-# Задание 3.2: products API
-# ---------------------------
+# ==========================================
+# Модуль: Каталог товаров и поиск
+# ==========================================
 class Product(BaseModel):
     product_id: int
     name: str
@@ -72,9 +72,9 @@ def get_product(product_id: int) -> Product:
     raise HTTPException(status_code=404, detail="Product not found")
 
 
-# ------------------------------------
-# Задания 5.1-5.3: cookie auth + sign
-# ------------------------------------
+# ==========================================
+# Модуль: Аутентификация и сессии
+# ==========================================
 SESSION_COOKIE_NAME = "session_token"
 SESSION_MAX_AGE_SECONDS = 300
 SESSION_REFRESH_AFTER_SECONDS = 180
@@ -269,9 +269,9 @@ def get_profile(
     return profile
 
 
-# --------------------------------
-# Задания 5.4-5.5: request headers
-# --------------------------------
+# ==========================================
+# Модуль: Обработка HTTP-заголовков
+# ==========================================
 ACCEPT_LANGUAGE_RE = re.compile(
     r"^[A-Za-z]{1,8}(?:-[A-Za-z0-9]{1,8})?"
     r"(?:\s*;\s*q=(?:0(?:\.\d{1,3})?|1(?:\.0{1,3})?))?"
